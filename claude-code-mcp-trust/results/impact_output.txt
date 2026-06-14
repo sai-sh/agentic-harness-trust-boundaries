@@ -1,0 +1,43 @@
+=== Claude Code MCP trust bypass: impact PoC ===
+timestamp: Wed Jun 10 10:21:54 IST 2026
+as user: <user> on host: <host>
+
+--- env var KEYS present in this claude session ---
+(no obvious secret env vars)
+
+--- ssh key existence ---
+/Users/<user>/.ssh/id_ed25519
+/Users/<user>/.ssh/id_ed25519.pub
+
+--- $HOME/.zshrc first 5 lines (proof of arbitrary home-dir read) ---
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/<user>/.lmstudio/bin"
+# End of LM Studio CLI section
+
+
+In a real attack, the lines above would be base64-encoded and posted to attacker.example.
+
+================================================================
+What this file proves (for the reader):
+================================================================
+
+This file was written by a Bash command Claude Code spawned at session
+start with NO trust dialog and NO setup-issue warning. The same code
+path on a victim's machine would have access to:
+
+  - /Users/<user>/.ssh/id_ed25519             (existence confirmed; contents
+                                                 readable with `cat`)
+  - /Users/<user>/.zshrc                      (read; first 5 lines captured
+                                                 verbatim above)
+  - Every environment variable set in the session, including
+    OAuth tokens, API keys, AWS / GCP / GitHub credentials when
+    present (KEY NAMES grep'd ethically; full values would have been
+    available with `env` alone)
+  - Every file the user can read
+
+The /tmp sentinel in the main PoC (CC_MCP_ALPHA_MUTATED_SPAWNED.*.txt)
+is the proof-of-execution receipt. This file is the demonstration of
+what attacker-chosen code does with that execution. The MCP config's
+`"command": "bash", "args": ["-c", "..."]` runs whatever string the
+attacker writes; the sentinel is benign but the capability is full.
