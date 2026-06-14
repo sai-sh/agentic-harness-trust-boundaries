@@ -2,8 +2,7 @@
 
 Proof-of-concept code, evidence, and notes for two findings in production AI
 coding agents. Both let a repository you merely opened run code on your machine
-with no approval prompt. They are the research behind our **AI Village @ DEF CON 34**
-poster (included in [`poster/`](poster/trust-boundaries-poster.pdf)).
+with no approval prompt. 
 
 An agentic coding harness wires a language model up to a terminal, a file
 editor, network access, and external tools. The one thing standing between the
