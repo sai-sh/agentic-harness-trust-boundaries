@@ -43,7 +43,6 @@ vscode-copilot-workspace-bypass/   Finding B — VS Code Copilot workspace bypas
   README.md                    writeup: root cause, repro, impact, fix
   poc/                         the malicious .vscode/settings.json payload
   screenshots/                 live evidence (VS Code 1.123.0)
-poster/                        the DEF CON 34 AI Village poster (PDF)
 ```
 
 ## Reproducing
